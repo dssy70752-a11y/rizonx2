@@ -1,0 +1,1672 @@
+:root {
+    --steam-bg: #1b2838;
+    --steam-card: rgba(15, 15, 15, 0.65);
+    --steam-blue: #67c1f5;
+    --accent-blue: #54a5ff;
+    --text-main: #ebebeb;
+    --text-dim: #898989;
+    --font-main: 'Outfit', 'Changa', sans-serif;
+    --bg-url: url('assets/Zai _ Ninja Kamui.jpg');
+}
+
+/* THEME SYSTEM overrides */
+body.theme-sun {
+    --steam-bg: #f9d71c;
+    --steam-card: rgba(255, 230, 100, 0.4);
+    --steam-blue: #ff8c00;
+    --accent-blue: #ff4500;
+    --text-main: #222;
+    --text-dim: #555;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0.2)), url('https://images.unsplash.com/photo-1541675154750-0444c7d51e8e?q=80&w=2000&auto=format&fit=crop');
+}
+
+body.theme-hellokitty {
+    --steam-bg: #111;
+    --steam-card: rgba(255, 182, 193, 0.2);
+    --steam-blue: #ff69b4;
+    --accent-blue: #ff1493;
+    --text-main: #fff;
+    --text-dim: #ffb6c1;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://res.cloudinary.com/dhlxcif1m/image/upload/v1767026947/kmmbgjmcgaqzcgxdof2u.jpg');
+    background-size: cover;
+}
+
+body.theme-white {
+    --steam-bg: #000;
+    --steam-card: rgba(255, 255, 255, 0.1);
+    /* White Blur Effect */
+    --steam-blue: #00ccff;
+    /* Blue accent */
+    --accent-blue: #0088ff;
+    --text-main: #fff;
+    --text-dim: #aaa;
+    background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://res.cloudinary.com/dhlxcif1m/image/upload/v1767027092/beuotowbgfdupbzsoefr.jpg');
+    background-size: cover;
+    backdrop-filter: blur(10px);
+}
+
+html,
+body {
+    overflow-x: hidden;
+    /* Prevent horizontal movement */
+    width: 100%;
+    margin: 0;
+    padding: 0;
+    scroll-behavior: smooth;
+}
+
+/* ========== CUSTOM SMOOTH SCROLLBAR ========== */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 0, 0, 0.6);
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.05);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 0, 0, 0.8);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    user-select: none;
+    /* Block selection site-wide */
+    -webkit-user-drag: none;
+}
+
+body {
+    background-color: #000;
+    color: #fff;
+    font-family: 'Outfit', 'Changa', sans-serif;
+    line-height: 1.6;
+    overflow-x: hidden;
+    overflow-y: auto;
+    /* Force vertical scroll */
+    background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.9)),
+        url('assets/Zai _ Ninja Kamui.jpg');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+#rain-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1;
+    opacity: 0.2;
+}
+
+/* ========== DEEP GLASS CENTERED WRAPPER ========== */
+.profile-wrapper.prestige-centered {
+    position: relative;
+    z-index: 10;
+    width: 800px;
+    max-width: 95vw;
+    margin: 60px auto;
+    background: rgba(15, 15, 15, 0.65);
+    /* More transparent */
+    backdrop-filter: blur(30px) saturate(180%);
+    /* Enhanced glassy effect */
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    padding: 60px 40px;
+    border-radius: 20px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    /* Minimal glass border */
+    box-shadow: 0 40px 150px rgba(0, 0, 0, 0.9),
+        inset 0 0 20px rgba(255, 255, 255, 0.02);
+    /* Inner depth */
+}
+
+/* ========== HEADER (STILL STEAM STYLE) ========== */
+.profile-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 50px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 30px;
+}
+
+.header-left {
+    display: flex;
+    gap: 25px;
+    align-items: center;
+}
+
+.avatar-container {
+    padding: 3px;
+    background: linear-gradient(135deg, var(--steam-blue), #111);
+    border-radius: 50%;
+    /* Modern circle for prestigie */
+    box-shadow: 0 0 20px rgba(103, 193, 245, 0.3);
+}
+
+.avatar-container img {
+    width: 100px;
+    height: 100px;
+    display: block;
+    border-radius: 50%;
+}
+
+.user-info h1 {
+    font-size: 32px;
+    letter-spacing: 2px;
+    color: #fff;
+}
+
+.user-info .status {
+    color: var(--steam-blue);
+    font-size: 14px;
+    letter-spacing: 1px;
+}
+
+/* ========== QUICK NAVIGATION BAR ========== */
+.quick-nav {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+}
+
+.nav-dot {
+    text-decoration: none;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-dim);
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 6px 12px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.nav-dot:hover {
+    background: rgba(103, 193, 245, 0.1);
+    color: var(--steam-blue);
+    border-color: var(--steam-blue);
+    transform: translateY(-2px);
+}
+
+@media (max-width: 768px) {
+    .profile-header {
+        flex-direction: column;
+        gap: 20px;
+        text-align: center;
+    }
+
+    .header-left {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .quick-nav {
+        justify-content: center;
+        width: 100%;
+    }
+}
+
+/* ========== CONTENT FLOW ========== */
+.prestige-main-flow {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.poetry-hero {
+    text-align: center;
+}
+
+.poetry-hero h2 {
+    font-size: 28px;
+    /* Bigger titles */
+    font-weight: 300;
+    color: #fff;
+    font-style: italic;
+    margin-bottom: 20px;
+    line-height: 1.6;
+    letter-spacing: 1px;
+}
+
+.poetry-hero p {
+    font-size: 16px;
+    /* Bigger description */
+    color: var(--text-dim);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* ARTWORK SECTOR (RECT + 2 SQUARES) */
+/* ========== OPTIMIZED ARTWORK GRID FOR MOBILE ========== */
+@media (max-width: 768px) {
+    .artwork-grid {
+        grid-template-columns: 1fr;
+        /* Single column on mobile */
+        gap: 15px;
+    }
+
+    .art-main {
+        aspect-ratio: 16/10;
+        grid-column: span 1;
+    }
+
+    .art-caption h3 {
+        font-size: 18px;
+    }
+
+    /* Reduce backdrop-filter and box-shadow for performance on mobile */
+    .profile-wrapper.prestige-centered {
+        backdrop-filter: blur(10px) saturate(150%);
+        -webkit-backdrop-filter: blur(10px) saturate(150%);
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+    }
+
+    .avatar-container,
+    .level-badge,
+    .art-main,
+    .art-sub-1,
+    .art-sub-2,
+    .workspace-area,
+    .qa-option-btn.active {
+        box-shadow: none;
+        /* Remove heavy shadows */
+    }
+}
+
+.artwork-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    width: 100%;
+    /* Fill the wrapper */
+    max-width: none;
+    margin: 20px 0 50px;
+}
+
+.art-main,
+.art-sub-1,
+.art-sub-2 {
+    position: relative;
+    border-radius: 8px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    transition: 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    cursor: crosshair;
+    overflow: hidden;
+    aspect-ratio: 1/1;
+    /* Squares */
+}
+
+.art-main {
+    grid-column: span 2;
+    aspect-ratio: 16/12;
+    /* Much larger and deeper */
+    background: url('assets/Icons_.jpg') center/cover;
+}
+
+.art-sub-1 {
+    background: url('assets/Zai _ Ninja Kamui.jpg') center/cover;
+}
+
+.art-sub-2 {
+    background: url('assets/download (23).jpg') center/cover;
+}
+
+.art-caption {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    background: transparent;
+    backdrop-filter: blur(0px);
+    -webkit-backdrop-filter: blur(0px);
+    opacity: 0;
+    transition: 0.5s ease;
+    text-align: center;
+    pointer-events: none;
+}
+
+.art-caption h4 {
+    font-size: 10px;
+    color: var(--steam-blue);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 5px;
+}
+
+.art-caption h3 {
+    font-size: 24px;
+    /* Larger titles for larger cards */
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 0 20px rgba(0, 0, 0, 0.8);
+}
+
+.art-main:hover .art-caption,
+.art-sub-1:hover .art-caption,
+.art-sub-2:hover .art-caption {
+    opacity: 1;
+    backdrop-filter: blur(15px);
+    background: rgba(0, 0, 0, 0.4);
+    /* Only on hover */
+}
+
+.art-main:hover,
+.art-sub-1:hover,
+.art-sub-2:hover {
+    transform: scale(1.02);
+}
+
+/* WORKSPACE SECTION */
+.workspace-area {
+    margin-top: 40px;
+    padding: 60px 40px;
+    background: url('assets/ktabia_5lfia.jpg') center/cover;
+    border-radius: 12px;
+    text-align: right;
+    position: relative;
+    overflow: hidden;
+    min-height: 250px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.workspace-area.gallery-extra {
+    background: url('assets/ktktW_1.jpg') center/cover;
+}
+
+.workspace-area::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to left, rgba(0, 0, 0, 0.85), transparent);
+    z-index: 1;
+}
+
+.workspace-title {
+    position: relative;
+    z-index: 2;
+    font-size: 14px;
+    text-transform: uppercase;
+    color: var(--steam-blue);
+    letter-spacing: 4px;
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+.workspace-area p {
+    position: relative;
+    z-index: 2;
+    color: #fff;
+    font-size: 16px;
+}
+
+/* BIO SECTION */
+.bio-section-centered {
+    background: rgba(255, 255, 255, 0.02);
+    padding: 40px;
+    border-radius: 4px;
+    margin-top: 30px;
+}
+
+.bio-poetry {
+    font-family: 'Changa', sans-serif;
+    font-size: 18px;
+    line-height: 2;
+    color: var(--text-main);
+    margin-bottom: 20px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+
+.stat-item .label {
+    font-size: 11px;
+    text-transform: uppercase;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+}
+
+.stat-item .value {
+    font-size: 20px;
+    font-weight: bold;
+    color: var(--steam-blue);
+}
+
+/* STICKY FOOTER NOTE */
+.footer-note {
+    opacity: 0.5;
+    transition: 0.3s;
+}
+
+.footer-note:hover {
+    opacity: 1;
+}
+
+/* ========== MINIMALIST SECTION DIVIDER ========== */
+.section-divider {
+    height: 1px;
+    width: 60px;
+    background: var(--steam-blue);
+    margin: 40px auto;
+    opacity: 0.3;
+}
+
+/* ========== DIRECT OPTIONS NAVIGATOR ========== */
+.qa-nav-options {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 40px;
+}
+
+.qa-option-btn {
+    background: rgba(255, 255, 255, 0.03);
+    color: var(--text-dim);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 10px 25px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    transition: 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.qa-option-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    border-color: var(--steam-blue);
+    transform: translateY(-2px);
+}
+
+.qa-option-btn.active {
+    background: var(--steam-blue);
+    color: #000;
+    font-weight: 700;
+    border-color: var(--steam-blue);
+    box-shadow: 0 0 20px rgba(103, 193, 245, 0.3);
+}
+
+/* ========== Q&A GRID SYSTEM (TWO COLUMNS) ========== */
+.qa-content {
+    animation: fadeIn 0.5s ease-out;
+}
+
+.qa-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    direction: rtl;
+    text-align: right;
+    margin-top: 20px;
+}
+
+.qa-item {
+    background: rgba(255, 255, 255, 0.02);
+    border-right: 2px solid var(--steam-blue);
+    padding: 15px 20px;
+    border-radius: 4px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    transition: 0.3s;
+}
+
+.qa-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    transform: scale(1.02);
+}
+
+.qa-label {
+    font-size: 11px;
+    color: var(--steam-blue);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: bold;
+}
+
+.qa-value {
+    font-size: 15px;
+    color: #fff;
+    line-height: 1.4;
+}
+
+@media (max-width: 600px) {
+    .qa-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.search-item.active {
+    background: var(--steam-blue);
+    color: #000;
+    font-weight: bold;
+}
+
+@keyframes dropdownFade {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ========== LO-FI DRAWN RADIO PLAYER ========== */
+.lofi-radio-container {
+    position: fixed;
+    bottom: 30px;
+    left: 30px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    transition: 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lofi-radio-container:hover {
+    transform: translateY(-5px) scale(1.05);
+}
+
+.radio-body {
+    position: relative;
+    width: 60px;
+    height: 40px;
+    background: transparent;
+    border: 2px solid var(--steam-blue);
+    border-radius: 8px 12px 10px 15px;
+    /* Irregular for hand-drawn look */
+    box-shadow: 2px 4px 0 rgba(103, 193, 245, 0.2);
+    transition: 0.3s;
+}
+
+.radio-antenna {
+    position: absolute;
+    top: -15px;
+    left: 10px;
+    width: 2px;
+    height: 15px;
+    background: var(--steam-blue);
+    transform: rotate(-15deg);
+    transform-origin: bottom;
+}
+
+.radio-speaker {
+    position: absolute;
+    top: 50%;
+    left: 10px;
+    transform: translateY(-50%);
+    width: 20px;
+    height: 20px;
+    border: 1px dashed var(--steam-blue);
+    border-radius: 50%;
+}
+
+.radio-knob {
+    position: absolute;
+    right: 8px;
+    width: 6px;
+    height: 6px;
+    border: 1px solid var(--steam-blue);
+    border-radius: 50%;
+}
+
+.knob-1 {
+    top: 8px;
+}
+
+.knob-2 {
+    bottom: 8px;
+}
+
+.radio-dial {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    width: 10px;
+    height: 4px;
+    border-bottom: 1px solid var(--steam-blue);
+}
+
+.radio-status-light {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    width: 3px;
+    height: 3px;
+    background: #555;
+    border-radius: 50%;
+    transition: 0.3s;
+}
+
+/* PLAYING STATE */
+.lofi-radio-container.playing .radio-body {
+    animation: radioBounce 1.2s infinite ease-in-out;
+    border-color: #fff;
+    box-shadow: 0 0 20px rgba(255, 255, 255, 0.1);
+}
+
+.lofi-radio-container.playing .radio-status-light {
+    background: #ff4d4d;
+    box-shadow: 0 0 8px #ff4d4d;
+}
+
+.lofi-radio-container.playing .radio-antenna {
+    background: #fff;
+    animation: antennaWobble 1s infinite alternate ease-in-out;
+}
+
+.radio-hint {
+    font-size: 9px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--text-dim);
+    font-weight: bold;
+    opacity: 0.6;
+}
+
+@keyframes radioBounce {
+
+    0%,
+    100% {
+        transform: scale(1) rotate(0deg);
+    }
+
+    50% {
+        transform: scale(1.02) rotate(1deg);
+    }
+}
+
+@keyframes antennaWobble {
+    from {
+        transform: rotate(-10deg);
+    }
+
+    to {
+        transform: rotate(-25deg);
+    }
+}
+
+/* ========== CINEMATIC READING MODE ========== */
+.reading-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.95);
+    z-index: 9999;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10vh 15vw;
+    backdrop-filter: blur(20px);
+    cursor: pointer;
+    animation: fadeIn 0.5s ease;
+}
+
+.reading-overlay.active {
+    display: flex;
+}
+
+.reading-text-container {
+    width: 100%;
+    max-width: 800px;
+    height: 60vh;
+    overflow-y: hidden;
+    /* Controlled via JS */
+    position: relative;
+    mask-image: linear-gradient(to bottom, transparent, black 10%, black 90%, transparent);
+}
+
+.reading-text-content {
+    font-size: 28px;
+    line-height: 2;
+    color: #fff;
+    text-align: center;
+    direction: rtl;
+    font-family: 'Changa', sans-serif;
+    padding: 100px 0;
+    text-shadow: 0 0 30px rgba(103, 193, 245, 0.4);
+}
+
+.reading-hint-fixed {
+    position: fixed;
+    top: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: var(--steam-blue);
+    font-size: 12px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    opacity: 0.6;
+}
+
+.reading-progress-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    height: 2px;
+    background: var(--steam-blue);
+    width: 0%;
+    box-shadow: 0 0 10px var(--steam-blue);
+}
+
+/* Make source texts clickable */
+.bio-poetry,
+.cat-bio-text {
+    cursor: zoom-in;
+    transition: 0.3s;
+}
+
+.bio-poetry:hover,
+.cat-bio-text:hover {
+    filter: brightness(1.2);
+    text-shadow: 0 0 15px rgba(103, 193, 245, 0.3);
+}
+
+@media (max-width: 600px) {
+    .reading-text-content {
+        font-size: 20px;
+    }
+}
+
+/* ========== NEW GLASS MEDIA SLIDER (REDESIGNED FROM ZERO) ========== */
+.media-gallery-container {
+    padding: 20px 0;
+    margin-top: 40px;
+}
+
+.gallery-header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.gallery-header h2 {
+    font-size: 24px;
+    letter-spacing: 3px;
+    color: #fff;
+    margin-bottom: 5px;
+    font-weight: 300;
+}
+
+.gallery-sub {
+    font-size: 11px;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 5px;
+}
+
+.cat-slider-wrapper {
+    position: relative;
+    padding: 20px 0;
+    margin-bottom: 40px;
+}
+
+.cat-slider-container {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    gap: 15px;
+    padding: 20px 0;
+    scroll-padding: 0 50%;
+    scrollbar-width: none;
+    cursor: grab;
+    align-items: center;
+    scroll-behavior: smooth;
+}
+
+.cat-slider-container::-webkit-scrollbar {
+    display: none;
+}
+
+.cat-slide {
+    flex: 0 0 150px;
+    /* Fixed & Organized Size */
+    width: 150px;
+    height: 150px;
+    scroll-snap-align: center;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    overflow: hidden;
+    transition: all 0.4s ease;
+    flex-shrink: 0;
+}
+
+.cat-slide.active {
+    opacity: 1;
+    transform: scale(1);
+    border-color: rgba(103, 193, 245, 0.4);
+}
+
+.cat-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.slider-nav {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 10;
+    transition: 0.3s;
+    backdrop-filter: blur(5px);
+}
+
+.slider-nav:hover {
+    background: rgba(103, 193, 245, 0.2);
+    border-color: var(--steam-blue);
+}
+
+.slider-nav.prev {
+    left: -10px;
+}
+
+.slider-nav.next {
+    right: -10px;
+}
+
+.slider-hint {
+    font-size: 10px;
+    color: var(--text-dim);
+    margin-top: 15px;
+    letter-spacing: 2px;
+}
+
+@media (max-width: 768px) {
+    .cat-slide {
+        flex: 0 0 140px;
+        width: 140px;
+        height: 140px;
+        backdrop-filter: blur(5px);
+        /* Reduced for performance */
+    }
+
+    .slider-nav {
+        width: 42px;
+        /* Bigger for fingers */
+        height: 42px;
+    }
+
+    .slider-nav.prev {
+        left: 5px;
+    }
+
+    .slider-nav.next {
+        right: 5px;
+    }
+
+    .profile-wrapper.prestige-centered {
+        padding: 30px 20px;
+        backdrop-filter: blur(15px);
+        /* Faster than 30px */
+    }
+}
+
+/* ========== STRETCHING CIRCLE (SCROLL TO TOP) ========== */
+.scroll-rope-container {
+    position: fixed;
+    right: 40px;
+    bottom: 40px;
+    width: 6px;
+    height: 12px;
+    background: var(--steam-blue);
+    border-radius: 50px;
+    z-index: 10000;
+    cursor: pointer;
+    box-shadow: 0 0 15px rgba(103, 193, 245, 0.4);
+    transition: width 0.3s, opacity 0.3s;
+    opacity: 0.8 !important;
+    /* Visible */
+    display: block !important;
+}
+
+.scroll-rope-container:hover {
+    width: 10px;
+    box-shadow: 0 0 25px rgba(103, 193, 245, 0.6);
+}
+
+.rope-handle {
+    display: none;
+    /* No longer needed for this style */
+}
+
+/* ========== INTEGRATED MUSIC SECTION ========== */
+.unified-media-container {
+    margin-top: 30px;
+    padding: 0;
+}
+
+.artist-showcase-block {
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.artist-showcase-block h2 {
+    font-size: 16px;
+    letter-spacing: 4px;
+    color: var(--steam-blue);
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    font-weight: 300;
+}
+
+/* Premium Song List Style */
+.premium-song-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 15px;
+    max-width: 900px;
+    margin: 40px auto 0;
+}
+
+.song-card-v2 {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 15px 20px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: 0.3s;
+}
+
+.song-card-v2:hover {
+    background: rgba(103, 193, 245, 0.1);
+    border-color: var(--steam-blue);
+    transform: translateX(5px);
+}
+
+.song-number {
+    font-size: 10px;
+    color: var(--steam-blue);
+    font-family: monospace;
+    opacity: 0.6;
+}
+
+.song-title-v2 {
+    font-size: 14px;
+    color: #fff;
+    font-weight: 500;
+}
+
+.fav-badge {
+    margin-left: auto;
+    font-size: 8px;
+    background: var(--steam-blue);
+    color: #000;
+    padding: 2px 6px;
+    border-radius: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+/* ========== MUSIC PAGE & ALBUMS ========== */
+.section-music {
+    display: block;
+    /* Changed from none to block */
+    padding: 0;
+    /* Changed from 60px 40px */
+}
+
+.view-section {
+    display: block !important;
+    /* All sections visible naturally */
+}
+
+/* .section-active is now redundant if all sections are visible by default */
+/* .section-active {
+    display: block !important;
+} */
+
+.music-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-top: 50px;
+}
+
+.artist-album {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    cursor: pointer;
+    transition: 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.artist-album:hover {
+    background: rgba(255, 255, 255, 0.05);
+    transform: translateY(-10px);
+    border-color: var(--steam-blue);
+}
+
+.album-cover-preview {
+    width: 100%;
+    aspect-ratio: 1/1;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    background-size: cover;
+    background-position: center;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.5);
+}
+
+.artist-name {
+    font-size: 18px;
+    font-weight: bold;
+    color: #fff;
+    margin-bottom: 5px;
+}
+
+.fav-song-hint {
+    font-size: 13px;
+    color: var(--steam-blue);
+}
+
+/* Blur Song Items */
+.song-list {
+    margin-top: 20px;
+    text-align: right;
+    display: none;
+    /* Only shown in cinematic */
+}
+
+.song-item {
+    font-size: 14px;
+    padding: 8px 12px;
+    margin-bottom: 8px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 6px;
+    /* filter: blur(8px); Removed blur */
+    transition: 0.4s;
+    cursor: pointer;
+}
+
+.song-item.revealed {
+    /* filter: blur(0); Removed blur */
+    background: rgba(103, 193, 245, 0.2);
+}
+
+/* Page Switcher Nav */
+.nav-switcher {
+    display: none;
+    /* User asked to hide it */
+}
+
+/* ========== UI CONTROLS WRAPPER ========== */
+.controls-wrapper {
+    position: fixed;
+    top: 30px;
+    right: 30px;
+    display: flex;
+    gap: 10px;
+    z-index: 10002;
+}
+
+.lang-switcher,
+.theme-toggle {
+    width: 50px;
+    height: 50px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    color: var(--steam-blue);
+    font-size: 10px;
+    font-weight: bold;
+    position: relative;
+}
+
+.theme-toggle .theme-icon {
+    font-size: 20px;
+}
+
+.theme-menu {
+    position: absolute;
+    top: 60px;
+    right: 0;
+    background: rgba(0, 0, 0, 0.9);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    padding: 10px;
+    width: 140px;
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    backdrop-filter: blur(20px);
+}
+
+.theme-menu.active {
+    display: flex;
+    animation: dropdownFade 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes dropdownFade {
+    from {
+        opacity: 0;
+        transform: translateY(-10px) scale(0.95);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.theme-opt {
+    padding: 8px 12px;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 12px;
+    letter-spacing: 1px;
+    transition: 0.2s;
+}
+
+.theme-opt:hover {
+    background: var(--steam-blue);
+    color: #000;
+}
+
+@media (max-width: 768px) {
+    .controls-wrapper {
+        top: 15px;
+        right: 15px;
+    }
+
+    .lang-switcher,
+    .theme-toggle {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* RTL SUPPORT */
+body.lang-ar {
+    direction: rtl;
+    text-align: right;
+}
+
+body.lang-ar .header-left {
+    flex-direction: row;
+}
+
+body.lang-ar .song-card-v2 {
+    flex-direction: row;
+}
+
+body.lang-ar .fav-badge {
+    margin-right: auto;
+    margin-left: 0;
+}
+
+/* ========== GLOBAL SCROLL REVEAL ANIMATION ========== */
+.scroll-reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 1.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.scroll-reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ========== CINEMATIC READING MODE ========== */
+.reading-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.85);
+    /* More glassy */
+    z-index: 10005;
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 10vh 10vw;
+    backdrop-filter: blur(30px);
+    cursor: zoom-out;
+}
+
+.reading-overlay.active {
+    display: flex;
+    animation: fadeIn 0.4s ease;
+}
+
+.reading-text-container {
+    width: 100%;
+    max-width: 900px;
+    height: 70vh;
+    overflow-y: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    position: relative;
+    padding: 100px 0;
+}
+
+.reading-text-container::-webkit-scrollbar {
+    display: none;
+}
+
+.reading-text-content {
+    font-size: 32px;
+    line-height: 2.2;
+    color: #fff;
+    text-align: center;
+    font-family: 'Changa', 'Outfit', sans-serif;
+    text-shadow: 0 0 30px rgba(103, 193, 245, 0.4);
+}
+
+.reading-hint-fixed {
+    position: fixed;
+    top: 50px;
+    color: var(--steam-blue);
+    font-size: 13px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    opacity: 0.6;
+}
+
+.reading-progress-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    height: 4px;
+    background: var(--steam-blue);
+    width: 0%;
+    box-shadow: 0 0 15px var(--steam-blue);
+    transition: width 0.1s linear;
+}
+
+/* Ensure Bio/Cat texts look clickable */
+.bio-poetry,
+.cat-bio-text {
+    cursor: zoom-in;
+    transition: 0.3s;
+}
+
+.bio-poetry:hover,
+.cat-bio-text:hover {
+    color: var(--steam-blue);
+}
+
+/* Handled by consolidated .cat-slide above */
+
+/* Remove broken/old cinematic styles */
+.music-cinematic,
+.gallery-overlay {
+    display: none !important;
+}
+
+/* Cleanup leftover styles if any */
+.artist-page,
+.cinematic-content,
+.large-album-cover {
+    display: none !important;
+}
+
+/* Ensure the radio is safe */
+.lofi-radio-container {
+    z-index: 1000;
+}
+
+/* ========== ULTIMATE ORGANIZED MOBILE EXPERIENCE ========== */
+@media (max-width: 768px) {
+
+    /* Stabilize Overall Layout */
+    .profile-wrapper.prestige-centered {
+        margin: 20px auto;
+        padding: 25px 15px;
+        width: 92vw;
+        border-radius: 15px;
+        backdrop-filter: blur(12px);
+    }
+
+    /* Compact Header */
+    .profile-header {
+        flex-direction: column;
+        gap: 15px;
+        text-align: center;
+        padding-bottom: 20px;
+    }
+
+    .header-left {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+
+    .user-info h1 {
+        font-size: 24px;
+        margin-bottom: 5px;
+    }
+
+    .quick-nav {
+        justify-content: center;
+        gap: 6px;
+    }
+
+    .nav-dot {
+        padding: 5px 10px;
+        font-size: 9px;
+    }
+
+    /* Organized Grid */
+    .artwork-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+        margin: 10px 0 30px;
+    }
+
+    .art-main {
+        aspect-ratio: 16/9;
+        height: auto;
+        grid-column: span 1;
+    }
+
+    /* Fixed & Calm Sliders */
+    .cat-slide {
+        flex: 0 0 160px;
+        /* Uniform width */
+        width: 160px;
+        height: 180px;
+        transform: scale(1) !important;
+        /* Disable scaling movement on mobile */
+        opacity: 1 !important;
+        /* Constant opacity for clarity */
+        border-radius: 10px;
+    }
+
+    .cat-slider-container {
+        padding: 20px 0;
+        gap: 10px;
+    }
+
+    /* Clean Content Flow */
+    .prestige-main-flow {
+        padding: 0;
+    }
+
+    .workspace-area {
+        padding: 20px 15px;
+        margin-top: 20px;
+    }
+
+    .poetry-hero h2 {
+        font-size: 18px;
+        line-height: 1.6;
+    }
+
+    .bio-poetry {
+        font-size: 15px;
+    }
+
+    /* Static Reveal */
+    .scroll-reveal {
+        transform: translateY(10px) !important;
+        /* Minimal jump */
+        transition: opacity 1s ease !important;
+    }
+
+    /* Controls */
+    .controls-wrapper {
+        top: 15px;
+        right: 15px;
+    }
+
+    .lang-switcher,
+    .theme-toggle {
+        width: 38px;
+        height: 38px;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-dot {
+        padding: 4px 8px;
+        letter-spacing: 1px;
+    }
+}
+
+/* Script Protection UI Blocker */
+* {
+    -webkit-touch-callout: none;
+    -webkit-user-select: none;
+    -khtml-user-select: none;
+    -moz-user-select: none;
+    -ms-user-select: none;
+    user-select: none;
+}
+
+/* Re-enable selection for specific areas if needed, but keeping it protected as requested */
+/* ========== SOCIAL LINKS FOOTER (GLASS STYLE) ========== */
+.social-links-footer {
+    width: 100%;
+    margin-top: 40px;
+    padding-bottom: 20px;
+}
+
+.social-grid {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.social-link-item {
+    text-decoration: none;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 12px 25px;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    min-width: 140px;
+    backdrop-filter: blur(10px);
+}
+
+.social-link-item:hover {
+    background: rgba(103, 193, 245, 0.1);
+    border-color: var(--steam-blue);
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+.social-icon {
+    font-size: 11px;
+    letter-spacing: 2px;
+    color: var(--steam-blue);
+    text-transform: uppercase;
+    font-weight: bold;
+}
+
+.social-user {
+    font-size: 14px;
+    color: #fff;
+    opacity: 0.8;
+}
+
+@media (max-width: 600px) {
+    .social-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .social-link-item {
+        width: 100%;
+        max-width: 300px;
+    }
+}
+
+/* ========== PREMIUM MOBILE BOTTOM NAV ========== */
+.mobile-bottom-nav {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(15, 15, 15, 0.7);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 10px 20px;
+    border-radius: 30px;
+    z-index: 10003;
+    gap: 20px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
+    width: fit-content;
+}
+
+.mobile-bottom-nav a {
+    color: #fff;
+    text-decoration: none;
+    font-size: 22px;
+    /* Balanced icon size */
+    opacity: 0.5;
+    transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    width: 45px;
+    height: 45px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.mobile-bottom-nav a:hover,
+.mobile-bottom-nav a.active {
+    opacity: 1;
+    color: var(--steam-blue);
+    transform: translateY(-5px) scale(1.1);
+}
+
+@media (max-width: 768px) {
+    .mobile-bottom-nav {
+        display: flex;
+    }
+
+    /* Hide top quick nav on very small screens to save space */
+    .quick-nav {
+        display: none;
+    }
+}
+
+/* Radio Animation */
+@keyframes spinDisc {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.lofi-radio-container.playing .radio-body {
+    animation: spinDisc 4s linear infinite;
+    border-color: var(--steam-blue);
+}
+
+.theme-toggle:hover .fa-palette {
+    animation: rotateIcon 0.8s ease;
+}
+
+@keyframes rotateIcon {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    100% {
+        transform: rotate(360deg);
+    }
+}
+
+.nav-btn-alt:hover {
+    background: #fff;
+    color: #000;
+    letter-spacing: 6px;
+}
+
+/* ========== SPOTIFY EMBED GRID ========== */
+.spotify-embed-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    margin-top: 30px;
+    width: 100%;
+}
+
+.spotify-embed-grid iframe {
+    width: 100% !important;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.spotify-embed-grid iframe:hover {
+    transform: translateY(-5px);
+}
+
+@media (max-width: 768px) {
+    .spotify-embed-grid {
+        grid-template-columns: 1fr;
+    }
+}

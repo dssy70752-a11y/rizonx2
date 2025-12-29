@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rizon | Celestial Profile</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <canvas id="rain-canvas"></canvas>
+
+    <!-- UI CONTROLS -->
+    <div class="controls-wrapper">
+        <!-- LANGUAGE TOGGLE -->
+        <div class="lang-switcher" id="lang-toggle" onclick="rizon.toggleLanguage()">
+            <span id="lang-label">EN</span>
+        </div>
+
+        <!-- THEME SWITCHER -->
+        <div class="theme-toggle" id="theme-toggle-btn" onclick="rizon.toggleThemeMenu()">
+            <span class="theme-icon"><i class="fas fa-palette"></i></span>
+            <div class="theme-menu" id="theme-menu">
+                <div class="theme-opt" onclick="rizon.setTheme('rain')">Rain</div>
+                <div class="theme-opt" onclick="rizon.setTheme('sun')">Sun</div>
+                <div class="theme-opt" onclick="rizon.setTheme('hellokitty')">Kitty</div>
+                <div class="theme-opt" onclick="rizon.setTheme('white')">White Blue</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ASCENSION ROPE -->
+    <div class="scroll-rope-container" id="scroll-rope">
+        <div class="rope-handle"></div>
+    </div>
+
+    <div class="profile-wrapper prestige-centered">
+
+        <!-- HOME SECTION -->
+        <div id="section-home" class="view-section section-active">
+            <!-- HEADER -->
+            <header class="profile-header scroll-reveal">
+                <div class="header-left">
+                    <div class="avatar-container">
+                        <img src="assets/Zai icon.jpg" alt="Avatar">
+                    </div>
+                    <div class="user-info">
+                        <h1>Rizon <span style="font-size:14px; opacity:0.5;">▼</span></h1>
+                        <div class="status" data-i18n="status">Creative Soul</div>
+                    </div>
+                </div>
+                <!-- QUICK NAV BAR -->
+                <nav class="quick-nav">
+                    <a href="#section-artwork" class="nav-dot">Gallery</a>
+                    <a href="#section-bio" class="nav-dot">Bio</a>
+                    <a href="#section-qa" class="nav-dot">Q&A</a>
+                    <a href="#section-cats" class="nav-dot">Cats</a>
+                    <a href="#section-music" class="nav-dot">Music</a>
+                </nav>
+            </header>
+
+            <!-- CENTERED CONTENT FLOW -->
+            <main class="prestige-main-flow">
+
+                <!-- BEAUTIFUL WORDS -->
+                <!-- CORE IMAGES FIRST (RECT + 2 SQUARES) -->
+                <div id="section-artwork" class="artwork-grid scroll-reveal" style="margin-bottom: 40px;">
+                    <div class="art-main">
+                        <div class="art-caption">
+                            <h4>Project Alpha</h4>
+                            <h3>Deep Dreamcore</h3>
+                        </div>
+                    </div>
+                    <div class="art-sub-1">
+                        <div class="art-caption">
+                            <h4>Legacy</h4>
+                            <h3>The Cyber Samurai</h3>
+                        </div>
+                    </div>
+                    <div class="art-sub-2">
+                        <div class="art-caption">
+                            <h4>Future</h4>
+                            <h3>Neon Vibe</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BEAUTIFUL WORDS -->
+                <div class="poetry-hero scroll-reveal">
+                    <h2 data-i18n="poetry_h2">"بين سكونِ الليلِ وهديرِ المطر.. تنبُتُ بذورُ الجمال."</h2>
+                    <p data-i18n="poetry_p">نحنُ لا نصنعُ مجردَ واجهات، بل نبني جسوراً من الخيالِ بين الواقعِ والكمال.
+                    </p>
+                </div>
+
+                <!-- SINGLE ORGANIZED BIO & WORKSPACE -->
+                <div id="section-bio" class="workspace-area scroll-reveal">
+                    <div class="workspace-title" data-i18n="workspace_title">مساحة عمل ريزون</div>
+                    <div class="bio-poetry" data-i18n="bio_text"></div>
+                </div>
+
+                <div class="section-divider"></div>
+
+                <!-- DIRECT OPTIONS NAVIGATOR -->
+                <div id="section-qa" class="qa-section scroll-reveal">
+                    <div class="qa-nav-options">
+                        <button class="qa-option-btn active" data-category="hobbies">الهوايات</button>
+                        <button class="qa-option-btn" data-category="music">الموسيقى</button>
+                        <button class="qa-option-btn" data-category="time">الوقت</button>
+                        <button class="qa-option-btn" data-category="food">الأكل</button>
+                        <button class="qa-option-btn" data-category="social">العلاقات</button>
+                        <button class="qa-option-btn" data-category="love">الحب</button>
+                    </div>
+
+                    <div class="qa-content" id="qa-display">
+                        <!-- Table content injected via JS -->
+                    </div>
+                </div>
+
+                <!-- CLOSING CAT PANEL -->
+                <div class="workspace-area gallery-extra scroll-reveal"
+                    style="margin-top: 60px; min-height: auto; padding: 50px 40px; text-align: center;">
+                    <div class="workspace-title" data-i18n="cats_title">سكينة الكائنات</div>
+                    <div class="cat-bio-text"
+                        style="text-align: justify; direction: rtl; line-height: 1.8; color: #fff; position: relative; z-index: 2; margin-top: 20px;">
+                        <p data-i18n="cats_p1">
+                            أحبّ القطط منذ ولادتي، لا لسببٍ واحد، بل لكلّ ما هي عليه. يلفتني هدوؤها، وتصرفاتها العفوية،
+                            وشكلها
+                            الذي يجمع بين البساطة والجمال. أفضّل القطط المرِحة الهادئة، وأشعر أن وجودها في أي مكان يخلق
+                            طمأنينة لا تُفسَّر بالكلام.
+                        </p>
+                        <p style="margin-top: 15px;" data-i18n="cats_p2">
+                            أجد القطط أقرب إليّ في الطبع؛ فهي لطيفة, محترمة بطريقتها، جميلة دون تكلّف، وهادئة دون تصنّع.
+                            كلّما حاولت وصفها، شعرت أن الكلمات لا تكفي، فحلاوتها تتجاوز الوصف.
+                        </p>
+                        <p style="margin-top: 15px;" data-i18n="cats_p3">
+                            الجلوس مع القطط يمنحني شعورًا بالراحة والصدق، شعورًا أنقى من بعض العلاقات البشرية؛ فهي لا
+                            تلاعب
+                            المشاعر، ولا تُرهق القلب، بل تمنح حبًّا صامتًا وبسيطًا. حبّ القطط بالنسبة لي ليس مجرّد
+                            إعجاب، بل
+                            ألفة حقيقية وهدوء أحتاجه.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- CENTER-FOCUS CAT SLIDER -->
+                <div id="section-cats" class="cat-slider-wrapper scroll-reveal">
+                    <button class="slider-nav prev" id="slider-prev">‹</button>
+                    <div class="cat-slider-container" id="cat-slider">
+                        <div class="cat-slide active"><img src="assets/قطط/cat.jpg"></div>
+                        <div class="cat-slide"><img src="assets/قطط/cat!!!.jpg"></div>
+                        <div class="cat-slide"><img src="assets/قطط/kittyyyy.jpg"></div>
+                        <div class="cat-slide"><img src="assets/قطط/download (24).jpg"></div>
+                        <div class="cat-slide"><img src="assets/قطط/download (25).jpg"></div>
+                        <div class="cat-slide"><img src="assets/قطط/download (26).jpg"></div>
+                        <div class="cat-slide"><img src="assets/قطط/download (27).jpg"></div>
+                        <div class="cat-slide"><img src="assets/قطط/there's a cat on my window lol.jpg"></div>
+                        <div class="cat-slide"><img src="assets/قطط/котек.jpg"></div>
+                    </div>
+                    <button class="slider-nav next" id="slider-next">›</button>
+                    <div class="slider-hint"><i class="fas fa-arrows-left-right"></i> Swipe or use buttons to navigate
+                    </div>
+                </div>
+
+                <!-- UNIFIED MEDIA GALLERY -->
+                <div id="section-music" class="media-gallery-container scroll-reveal">
+                    <div class="gallery-header">
+                        <h2 data-i18n="media_title">GALLERY & TUNES</h2>
+                        <div class="gallery-sub">Visuals & Rhythms</div>
+                    </div>
+
+                    <!-- Chief Keef Showcase -->
+                    <div class="artist-showcase-block scroll-reveal">
+                        <h2>Chief Keef</h2>
+                        <div class="cat-slider-wrapper" style="max-width: 800px; margin: 0 auto;">
+                            <button class="slider-nav prev" onclick="rizon.slideArtist('chief-keef', -1)">‹</button>
+                            <div class="cat-slider-container" id="slider-chief-keef">
+                                <div class="cat-slide active"><img
+                                        src="assets/Chief Keef/da448990030858dc27d19385d680203e.jpg"></div>
+                                <div class="cat-slide"><img
+                                        src="assets/Chief Keef/040987d25a5bada3ba9d7d32c0ac4573.jpg"></div>
+                                <div class="cat-slide"><img
+                                        src="assets/Chief Keef/12aa039824d20d9648cf6d43532335eb.jpg"></div>
+                            </div>
+                            <button class="slider-nav next" onclick="rizon.slideArtist('chief-keef', 1)">›</button>
+                        </div>
+                        <div class="spotify-embed-grid">
+                            <iframe style="border-radius:12px"
+                                src="https://open.spotify.com/embed/track/6fL8iaSdwmSTQiUv9K6L4h?utm_source=generator"
+                                height="152" frameBorder="0" allowfullscreen=""
+                                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                                loading="lazy"></iframe>
+                        </div>
+                    </div>
+
+                    <!-- Travis Scott Showcase -->
+                    <div class="artist-showcase-block scroll-reveal">
+                        <h2>Travis Scott</h2>
+                        <div class="cat-slider-wrapper" style="max-width: 800px; margin: 0 auto;">
+                            <button class="slider-nav prev" onclick="rizon.slideArtist('travis-scott', -1)">‹</button>
+                            <div class="cat-slider-container" id="slider-travis-scott">
+                                <div class="cat-slide active"><img
+                                        src="assets/Travis Scott/f6984d578caf97c3b2462de2cadfae3e.jpg"></div>
+                                <div class="cat-slide"><img
+                                        src="assets/Travis Scott/a787c37735287b605d185019707cec71.jpg"></div>
+                                <div class="cat-slide"><img
+                                        src="assets/Travis Scott/f65e07cda6de5c61df716e17c157bbb7.jpg"></div>
+                            </div>
+                            <button class="slider-nav next" onclick="rizon.slideArtist('travis-scott', 1)">›</button>
+                        </div>
+                        <div class="spotify-embed-grid">
+                            <iframe style="border-radius:12px"
+                                src="https://open.spotify.com/embed/track/6gBFPUFcJLzWGx4lenP6h2?utm_source=generator"
+                                height="152" frameBorder="0" allowfullscreen=""
+                                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                                loading="lazy"></iframe>
+                        </div>
+                    </div>
+
+                    <!-- Central Cee Showcase -->
+                    <div class="artist-showcase-block scroll-reveal">
+                        <h2>Central Cee</h2>
+                        <div class="cat-slider-wrapper" style="max-width: 800px; margin: 0 auto;">
+                            <button class="slider-nav prev" onclick="rizon.slideArtist('central-cee', -1)">‹</button>
+                            <div class="cat-slider-container" id="slider-central-cee">
+                                <div class="cat-slide active"><img
+                                        src="assets/central cee/669277fdecc24999e37ff01704018fae.jpg"></div>
+                                <div class="cat-slide"><img
+                                        src="assets/central cee/053f83e77585b7261a3bea9da987d392.jpg"></div>
+                                <div class="cat-slide"><img
+                                        src="assets/central cee/4cb1a4663f2c41c960ee02bc924e20dc.jpg"></div>
+                            </div>
+                            <button class="slider-nav next" onclick="rizon.slideArtist('central-cee', 1)">›</button>
+                        </div>
+                        <div class="spotify-embed-grid">
+                            <iframe style="border-radius:12px"
+                                src="https://open.spotify.com/embed/track/6NYbDTmstd7JSUWl2hVBqR?utm_source=generator"
+                                height="152" frameBorder="0" allowfullscreen=""
+                                allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                                loading="lazy"></iframe>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SOCIAL LINKS FOOTER -->
+                <div class="social-links-footer scroll-reveal">
+                    <div class="section-divider"></div>
+                    <div class="social-grid">
+                        <a href="https://www.tiktok.com/@rioznx2" target="_blank" class="social-link-item">
+                            <span class="social-icon">TikTok</span>
+                            <span class="social-user">@rioznx2</span>
+                        </a>
+                        <a href="https://www.instagram.com/rioznx2" target="_blank" class="social-link-item">
+                            <span class="social-icon">Instagram</span>
+                            <span class="social-user">@rioznx2</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- NOW VIBING (CURRENT LISTENING) -->
+                <div class="artist-showcase-block scroll-reveal" style="margin-top: 60px;">
+                    <div class="section-divider"></div>
+                    <h2 style="margin-top: 30px;">NOW VIBING</h2>
+                    <div class="gallery-sub">Curated by Rizon</div>
+                    <div class="spotify-embed-grid">
+                        <iframe src="https://open.spotify.com/embed/track/6NYbDTmstd7JSUWl2hVBqR?utm_source=generator"
+                            height="152" frameBorder="0" allowfullscreen=""
+                            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                            loading="lazy"></iframe>
+                        <iframe src="https://open.spotify.com/embed/track/3iOlosoguMYxSW4GvtYCG7?utm_source=generator"
+                            height="152" frameBorder="0" allowfullscreen=""
+                            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                            loading="lazy"></iframe>
+                        <iframe src="https://open.spotify.com/embed/track/6GYJ8j1sOFUxY2roCUgrxE?utm_source=generator"
+                            height="152" frameBorder="0" allowfullscreen=""
+                            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                            loading="lazy"></iframe>
+                        <iframe src="https://open.spotify.com/embed/track/0GHyU9gPTIvMry3JydF4CS?utm_source=generator"
+                            height="152" frameBorder="0" allowfullscreen=""
+                            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                            loading="lazy"></iframe>
+                        <iframe src="https://open.spotify.com/embed/track/2RnMGJqpVOEDaaWWyquExl?utm_source=generator"
+                            height="152" frameBorder="0" allowfullscreen=""
+                            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                            loading="lazy"></iframe>
+                        <iframe src="https://open.spotify.com/embed/track/4v5kAh2wWyCSuKuhMJK8u6?utm_source=generator"
+                            height="152" frameBorder="0" allowfullscreen=""
+                            allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                            loading="lazy"></iframe>
+                    </div>
+                </div>
+
+                <!-- STICKY FOOTER NOTE -->
+                <div class="footer-note"
+                    style="text-align: center; margin-top: 60px; font-size: 10px; color: var(--text-dim); letter-spacing: 5px; text-transform: uppercase;">
+                    PRESTIGE • 2024
+                </div>
+
+            </main>
+        </div>
+
+    </div>
+
+    <!-- LO-FI RADIO PLAYER -->
+    <div class="lofi-radio-container" id="radio-player">
+        <div class="radio-body">
+            <div class="radio-antenna"></div>
+            <div class="radio-speaker"></div>
+            <div class="radio-knob knob-1"></div>
+            <div class="radio-knob knob-2"></div>
+            <div class="radio-dial"></div>
+            <div class="radio-status-light"></div>
+        </div>
+        <span class="radio-hint">Radio Silence</span>
+    </div>
+
+    <!-- CINEMATIC READING OVERLAY -->
+    <div class="reading-overlay" id="reading-mode">
+        <div class="reading-hint-fixed" data-i18n="reading_hint">Cinematic View • Click to exit</div>
+        <div class="reading-text-container">
+            <div class="reading-text-content" id="reading-target"></div>
+        </div>
+        <div class="reading-progress-bar" id="reading-progress"></div>
+    </div>
+
+    <!-- HIDDEN YOUTUBE PLAYER FOR BACKGROUND MUSIC -->
+    <div style="display:none;">
+        <iframe id="yt-player" width="1" height="1"
+            src="https://www.youtube.com/embed/I66RRnaNbBw?enablejsapi=1&autoplay=1&loop=1&playlist=I66RRnaNbBw&controls=0&mute=0"
+            frameborder="0" allow="autoplay; encrypted-media"></iframe>
+    </div>
+
+    <!-- AUDIO ASSETS -->
+    <audio id="snd-nature" src="https://www.soundjay.com/nature/rain-07.mp3" loop></audio>
+    <audio id="snd-tick" src="https://www.soundjay.com/buttons/button-50.mp3"></audio>
+
+    <!-- PREMIUM MOBILE BOTTOM NAV -->
+    <nav class="mobile-bottom-nav">
+        <a href="#section-home" class="active"><i class="fas fa-home"></i></a>
+        <a href="#section-bio"><i class="fas fa-user-ninja"></i></a>
+        <a href="#section-qa"><i class="fas fa-comment-dots"></i></a>
+        <a href="#section-cats"><i class="fas fa-paw"></i></a>
+        <a href="#section-music"><i class="fas fa-compact-disc"></i></a>
+    </nav>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
